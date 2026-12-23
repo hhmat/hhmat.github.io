@@ -1,5 +1,38 @@
 [
   {
+    "slug": "plasma-series-preview",
+    "title": "Non-Thermal Plasma: Two-Part Series Preview",
+    "description": "A one-minute preview of the plasma series, introducing cold-plasma physics, CO₂ activation, and plasma-assisted electrochemical conversion.",
+    "duration": "01:06",
+    "durationISO": "PT1M6S",
+    "level": "Introductory",
+    "topics": ["Plasma fundamentals", "CO₂ activation", "Two-part series overview"],
+    "video": "/videos/plasma-series-preview.mp4",
+    "poster": "/images/tutorials/plasma-series-preview.webp"
+  },
+  {
+    "slug": "non-thermal-plasma-explained",
+    "title": "Non-Thermal Plasma Explained",
+    "description": "An animated introduction to ionised gases, electron-driven molecular activation, CO₂ plasma chemistry, dielectric barrier discharges, and plasma diagnostics.",
+    "duration": "23:14",
+    "durationISO": "PT23M14S",
+    "level": "Beginner",
+    "topics": ["Plasma and non-thermal behaviour", "Electron excitation, dissociation, and ionisation", "Dielectric barrier discharges and diagnostics"],
+    "video": "/videos/non-thermal-plasma-fundamentals.mp4",
+    "poster": "/images/tutorials/non-thermal-plasma-fundamentals.webp"
+  },
+  {
+    "slug": "plasma-electrochemical-co2-conversion",
+    "title": "Plasma-Assisted Electrochemical CO₂ Conversion",
+    "description": "A visual walkthrough of combining a dielectric barrier discharge plasma reactor with electrochemical CO₂ conversion, including reactor operation, product selectivity, and energy efficiency.",
+    "duration": "22:57",
+    "durationISO": "PT22M57S",
+    "level": "Advanced",
+    "topics": ["Plasma–electrochemistry reactor design", "Plasma-off versus plasma-on experiments", "Product selectivity and energy efficiency"],
+    "video": "/videos/plasma-electrochemical-co2-conversion.mp4",
+    "poster": "/images/tutorials/plasma-electrochemical-co2-conversion.webp"
+  },
+  {
     "slug": "electrodeposition-beginners-extended",
     "title": "Electrodeposition for Beginners — Extended Tutorial",
     "description": "A guided introduction to electrodeposition through a copper electroplating example, covering the cell, power supply, electrodes, electrolyte, and movement of ions.",

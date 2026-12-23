@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import tutorials from '../data/tutorials.json';
 import { withBase } from '../utils/content';
 
-const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, and electrochemical fundamentals by Haytham Hussein.';
+const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, non-thermal plasma, and electrochemical CO₂ conversion by Haytham Hussein.';
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -22,7 +22,7 @@ const structuredData = {
 };
 ---
 <BaseLayout title="Educational tutorials" description={description} structuredData={structuredData}>
-  <PageHero eyebrow="Education & tutorials" title="Learn electrochemistry, one visual step at a time." intro="Free animated tutorials that make electrochemical concepts, experimental methods, and nanoscale processes easier to understand." breadcrumb="Tutorials">
+  <PageHero eyebrow="Education & tutorials" title="Learn electrochemistry, one visual step at a time." intro="Free animated tutorials that make electrochemical concepts, plasma processes, and experimental methods easier to understand." breadcrumb="Tutorials">
     <a class="button button-secondary" href="#tutorial-library">Browse the tutorials <ArrowRight size={17} aria-hidden="true" /></a>
   </PageHero>
 
