@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Mail, MapPin, Send } from '@lucide/astro';
+import { ArrowUpRight, Mail, Send } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import profile from '../data/profile.json';
@@ -17,7 +17,6 @@ const links = [
   <section class="section">
     <div class="container contact-grid">
       <div class="contact-details reveal">
-        <div class="contact-item"><h2><MapPin size={17} aria-hidden="true" style="display:inline" /> Location</h2><p>{profile.location}</p></div>
         <div class="contact-item"><h2><Mail size={17} aria-hidden="true" style="display:inline" /> Enquiries</h2><p>Use the contact form to send a private message. Your email address will only be used to reply to your enquiry.</p></div>
         {links.map((link) => <div class="contact-item"><h2>{link.label}</h2><p><a class="text-link" href={link.url} target="_blank" rel="noopener noreferrer">Visit {link.label} <ArrowUpRight size={16} aria-hidden="true" /></a></p></div>)}
       </div>

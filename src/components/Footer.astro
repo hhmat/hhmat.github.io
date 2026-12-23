@@ -16,7 +16,7 @@ const socialLinks = [
   <div class="container footer-main">
     <div class="footer-brand">
       <h2>{profile.name}</h2>
-      <p>{profile.role} based in {profile.location}.<br />{profile.tagline}</p>
+      <p>{profile.role}<br />{profile.tagline}</p>
       {socialLinks.length > 0 && (
         <div class="button-row">
           {socialLinks.map((item) => <a class="text-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
@@ -38,6 +38,5 @@ const socialLinks = [
   </div>
   <div class="container footer-bottom">
     <p>© {year} {profile.name}. Built for an open, accessible web.</p>
-    <p>Nottingham, United Kingdom</p>
   </div>
 </footer>

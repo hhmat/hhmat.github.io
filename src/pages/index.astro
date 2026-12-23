@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, Database, MapPin, Microscope, Users } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Database, Microscope, Users } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import profile from '../data/profile.json';
@@ -22,7 +22,6 @@ const featuredPost = news.find((post) => post.featured) || news[0];
           <a class="button button-secondary" href={withBase('about/')}>Read my profile</a>
         </div>
         <div class="hero-meta">
-          <span><MapPin size={17} aria-hidden="true" /> Nottingham, United Kingdom</span>
           <span>Electrochemistry · Materials · Microscopy</span>
         </div>
       </div>
