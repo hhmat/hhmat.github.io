@@ -1,5 +1,5 @@
 ---
-import { ArrowDownToLine, ArrowRight, Clock } from '@lucide/astro';
+import { ArrowRight, Clock } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import tutorials from '../data/tutorials.json';
@@ -37,9 +37,9 @@ const structuredData = {
         {tutorials.map((tutorial) => (
           <article class="tutorial-item reveal" id={tutorial.slug}>
             <div class="tutorial-video">
-              <video controls playsinline preload="none" poster={withBase(tutorial.poster)} width="1280" height="720" aria-label={`${tutorial.title} video`}>
+              <video controls controlslist="nodownload" playsinline preload="none" poster={withBase(tutorial.poster)} width="1280" height="720" aria-label={`${tutorial.title} video`}>
                 <source src={withBase(tutorial.video)} type="video/mp4" />
-                Your browser does not support embedded video. <a href={withBase(tutorial.video)} download>Download the MP4 tutorial</a>.
+                Your browser does not support embedded video.
               </video>
             </div>
             <div class="tutorial-copy">
@@ -54,7 +54,6 @@ const structuredData = {
               <ul class="tutorial-topics">
                 {tutorial.topics.map((topic) => <li>{topic}</li>)}
               </ul>
-              <a class="button button-secondary" href={withBase(tutorial.video)} download>Download video · {tutorial.fileSize} <ArrowDownToLine size={17} aria-hidden="true" /></a>
             </div>
           </article>
         ))}
