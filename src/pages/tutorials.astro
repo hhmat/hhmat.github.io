@@ -22,6 +22,56 @@ const tutorialGroups = [
     slugs: ['electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
   },
 ].map((group) => ({ ...group, items: tutorials.filter((tutorial) => group.slugs.includes(tutorial.slug)) }));
+const advancedTopics = [
+  {
+    slug: 'analytical-electrochemistry',
+    title: 'Analytical electrochemistry',
+    description: 'Measurement-led approaches to investigating electrochemical reactions, interfaces, and transport processes.',
+    methods: ['Voltammetry', 'Amperometry', 'Electrochemical impedance'],
+  },
+  {
+    slug: 'inorganic-electrochemistry',
+    title: 'Inorganic electrochemistry',
+    description: 'Electron-transfer processes involving inorganic species, coordination compounds, and functional materials.',
+    methods: ['Redox chemistry', 'Coordination compounds', 'Inorganic materials'],
+  },
+  {
+    slug: 'organic-electrochemistry',
+    title: 'Organic electrochemistry',
+    description: 'Electrochemical transformation and synthesis of organic molecules, with an emphasis on reaction pathways and mechanisms.',
+    methods: ['Organic electrosynthesis', 'Radical pathways', 'Reaction mechanisms'],
+  },
+  {
+    slug: 'in-situ-spectroscopy-microscopy',
+    title: 'In situ spectroscopy & microscopy',
+    description: 'Complementary techniques for examining surface chemistry, molecular species, and morphology at electrochemical interfaces.',
+    methods: ['Raman', 'ATR-IR', 'XPS', 'AFM'],
+  },
+  {
+    slug: 'electrochemical-mass-spectrometry',
+    title: 'Electrochemical mass spectrometry',
+    description: 'Coupling electrochemical measurements with mass spectrometry to identify products and reaction intermediates.',
+    methods: ['Product analysis', 'Volatile species', 'Reaction intermediates'],
+  },
+  {
+    slug: 'electrochemical-epr',
+    title: 'Electrochemical EPR',
+    description: 'Electron paramagnetic resonance applied to the detection and study of species formed during electrochemical reactions.',
+    methods: ['Radical detection', 'Paramagnetic species', 'Reaction monitoring'],
+  },
+  {
+    slug: 'electrochemical-nmr',
+    title: 'Electrochemical NMR',
+    description: 'Nuclear magnetic resonance approaches for investigating molecular structure, dynamics, and species in electrochemical systems.',
+    methods: ['Molecular structure', 'Species identification', 'Reaction monitoring'],
+  },
+  {
+    slug: 'electron-microscopy-electrochemistry',
+    title: 'Electron microscopy for electrochemistry',
+    description: 'Nanoscale imaging and analysis of electrode structures, materials, and electrochemically induced changes.',
+    methods: ['TEM', 'SEM', 'In situ imaging'],
+  },
+];
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -46,8 +96,14 @@ const structuredData = {
     <div class="container">
       <div class="section-heading reveal">
         <div><p class="eyebrow">Tutorial library</p><h2 id="tutorial-library-title">Browse by subject.</h2></div>
-        <p>Choose the plasma series or explore core electrochemical techniques. Video data loads only when you press play.</p>
+        <p>Explore the video library or browse the planned advanced collections. Video data loads only when you press play.</p>
       </div>
+
+      <nav class="tutorial-section-links reveal" aria-label="Tutorial sections">
+        <a href="#plasma-series">Plasma series <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href="#electrochemistry-fundamentals">Electrochemistry fundamentals <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href="#advanced-electrochemistry">Advanced electrochemistry <ArrowRight size={16} aria-hidden="true" /></a>
+      </nav>
 
       {tutorialGroups.map((group) => (
         <section class="tutorial-group" id={group.id} aria-labelledby={`${group.id}-title`}>
@@ -83,6 +139,26 @@ const structuredData = {
           </div>
         </section>
       ))}
+
+      <section class="tutorial-group advanced-electrochemistry" id="advanced-electrochemistry" aria-labelledby="advanced-electrochemistry-title">
+        <div class="tutorial-group-heading reveal">
+          <p class="eyebrow">Planned tutorial collections</p>
+          <h2 id="advanced-electrochemistry-title">Advanced electrochemistry</h2>
+          <p>Advanced electrochemical methods, coupled characterisation techniques, and nanoscale analysis. These collections will be expanded with dedicated tutorials.</p>
+        </div>
+        <div class="advanced-topic-grid">
+          {advancedTopics.map((topic) => (
+            <article class="advanced-topic reveal" id={topic.slug}>
+              <p class="advanced-topic-status">Planned collection</p>
+              <h3>{topic.title}</h3>
+              <p>{topic.description}</p>
+              <ul aria-label={`${topic.title} techniques`}>
+                {topic.methods.map((method) => <li>{method}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <aside class="tutorial-rights reveal" aria-label="Copyright and reuse notice">
         <p><strong>Copyright © 2026 Haytham Hussein. All rights reserved.</strong> These videos are available for viewing on this website. Copying, downloading, modifying, redistributing, or otherwise reusing them is not permitted without <a class="text-link" href={withBase('contact/')}>prior written permission</a>.</p>
