@@ -1,0 +1,64 @@
+---
+import { ArrowDownToLine, ArrowRight, Clock } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import tutorials from '../data/tutorials.json';
+import { withBase } from '../utils/content';
+
+const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, and electrochemical fundamentals by Haytham Hussein.';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Educational tutorials',
+  description,
+  hasPart: tutorials.map((tutorial) => ({
+    '@type': 'VideoObject',
+    name: tutorial.title,
+    description: tutorial.description,
+    duration: tutorial.durationISO,
+    contentUrl: new URL(withBase(tutorial.video), Astro.site || Astro.url.origin).toString(),
+    thumbnailUrl: new URL(withBase(tutorial.poster), Astro.site || Astro.url.origin).toString(),
+  })),
+};
+---
+<BaseLayout title="Educational tutorials" description={description} structuredData={structuredData}>
+  <PageHero eyebrow="Education & tutorials" title="Learn electrochemistry, one visual step at a time." intro="Free animated tutorials that make electrochemical concepts, experimental methods, and nanoscale processes easier to understand." breadcrumb="Tutorials">
+    <a class="button button-secondary" href="#tutorial-library">Browse the tutorials <ArrowRight size={17} aria-hidden="true" /></a>
+  </PageHero>
+
+  <section class="section" id="tutorial-library" aria-labelledby="tutorial-library-title">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">Tutorial library</p><h2 id="tutorial-library-title">Foundations for the laboratory and beyond.</h2></div>
+        <p>Start with the extended beginner’s guide or choose a focused topic. Video data loads only when you press play.</p>
+      </div>
+
+      <div class="tutorial-list">
+        {tutorials.map((tutorial) => (
+          <article class="tutorial-item reveal" id={tutorial.slug}>
+            <div class="tutorial-video">
+              <video controls playsinline preload="none" poster={withBase(tutorial.poster)} width="1280" height="720" aria-label={`${tutorial.title} video`}>
+                <source src={withBase(tutorial.video)} type="video/mp4" />
+                Your browser does not support embedded video. <a href={withBase(tutorial.video)} download>Download the MP4 tutorial</a>.
+              </video>
+            </div>
+            <div class="tutorial-copy">
+              <p class="eyebrow">{tutorial.level} tutorial</p>
+              <h2>{tutorial.title}</h2>
+              <p class="tutorial-description">{tutorial.description}</p>
+              <div class="tutorial-meta">
+                <span><Clock size={17} aria-hidden="true" /> {tutorial.duration}</span>
+                <span>720p HD · MP4</span>
+              </div>
+              <h3>In this tutorial</h3>
+              <ul class="tutorial-topics">
+                {tutorial.topics.map((topic) => <li>{topic}</li>)}
+              </ul>
+              <a class="button button-secondary" href={withBase(tutorial.video)} download>Download video · {tutorial.fileSize} <ArrowDownToLine size={17} aria-hidden="true" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

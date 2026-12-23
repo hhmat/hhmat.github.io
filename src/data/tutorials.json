@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "electrodeposition-beginners-extended",
+    "title": "Electrodeposition for Beginners — Extended Tutorial",
+    "description": "A guided introduction to electrodeposition through a copper electroplating example, covering the cell, power supply, electrodes, electrolyte, and movement of ions.",
+    "duration": "21:39",
+    "durationISO": "PT21M39S",
+    "level": "Beginner",
+    "topics": ["Electrochemical cell setup", "Copper electroplating", "Ion movement and reduction"],
+    "video": "/videos/electrodeposition-beginners-extended.mp4",
+    "poster": "/images/tutorials/electrodeposition-beginners-extended.webp",
+    "fileSize": "40 MB"
+  },
+  {
+    "slug": "electrodeposition-atoms-nanoparticles",
+    "title": "Electrodeposition: From Single Atoms to Nanoparticles",
+    "description": "An animated explanation of how metal ions gain electrons at an electrode, form metal atoms, and develop into nanoparticles.",
+    "duration": "06:47",
+    "durationISO": "PT6M47S",
+    "level": "Beginner",
+    "topics": ["Metal-ion reduction", "Nucleation at electrodes", "Nanoparticle formation"],
+    "video": "/videos/electrodeposition-atoms-nanoparticles.mp4",
+    "poster": "/images/tutorials/electrodeposition-atoms-nanoparticles.webp",
+    "fileSize": "10 MB"
+  },
+  {
+    "slug": "understanding-cyclic-voltammetry",
+    "title": "Understanding Cyclic Voltammetry",
+    "description": "An animated introduction to potential sweeps, electron transfer, and the relationship between experimental measurements and cyclic voltammograms.",
+    "duration": "06:19",
+    "durationISO": "PT6M19S",
+    "level": "Beginner",
+    "topics": ["Applied potential sweeps", "Electron-transfer processes", "Reading voltammograms"],
+    "video": "/videos/cyclic-voltammetry.mp4",
+    "poster": "/images/tutorials/cyclic-voltammetry.webp",
+    "fileSize": "13 MB"
+  }
+]
