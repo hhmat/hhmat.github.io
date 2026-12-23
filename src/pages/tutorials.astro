@@ -3,6 +3,7 @@ import { ArrowRight, Clock } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import tutorials from '../data/tutorials.json';
+import advancedTopics from '../data/advanced-topics.json';
 import { withBase } from '../utils/content';
 
 const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, non-thermal plasma, and electrochemical CO₂ conversion by Haytham Hussein.';
@@ -22,56 +23,6 @@ const tutorialGroups = [
     slugs: ['electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
   },
 ].map((group) => ({ ...group, items: tutorials.filter((tutorial) => group.slugs.includes(tutorial.slug)) }));
-const advancedTopics = [
-  {
-    slug: 'analytical-electrochemistry',
-    title: 'Analytical electrochemistry',
-    description: 'Measurement-led approaches to investigating electrochemical reactions, interfaces, and transport processes.',
-    methods: ['Voltammetry', 'Amperometry', 'Electrochemical impedance'],
-  },
-  {
-    slug: 'inorganic-electrochemistry',
-    title: 'Inorganic electrochemistry',
-    description: 'Electron-transfer processes involving inorganic species, coordination compounds, and functional materials.',
-    methods: ['Redox chemistry', 'Coordination compounds', 'Inorganic materials'],
-  },
-  {
-    slug: 'organic-electrochemistry',
-    title: 'Organic electrochemistry',
-    description: 'Electrochemical transformation and synthesis of organic molecules, with an emphasis on reaction pathways and mechanisms.',
-    methods: ['Organic electrosynthesis', 'Radical pathways', 'Reaction mechanisms'],
-  },
-  {
-    slug: 'in-situ-spectroscopy-microscopy',
-    title: 'In situ spectroscopy & microscopy',
-    description: 'Complementary techniques for examining surface chemistry, molecular species, and morphology at electrochemical interfaces.',
-    methods: ['Raman', 'ATR-IR', 'XPS', 'AFM'],
-  },
-  {
-    slug: 'electrochemical-mass-spectrometry',
-    title: 'Electrochemical mass spectrometry',
-    description: 'Coupling electrochemical measurements with mass spectrometry to identify products and reaction intermediates.',
-    methods: ['Product analysis', 'Volatile species', 'Reaction intermediates'],
-  },
-  {
-    slug: 'electrochemical-epr',
-    title: 'Electrochemical EPR',
-    description: 'Electron paramagnetic resonance applied to the detection and study of species formed during electrochemical reactions.',
-    methods: ['Radical detection', 'Paramagnetic species', 'Reaction monitoring'],
-  },
-  {
-    slug: 'electrochemical-nmr',
-    title: 'Electrochemical NMR',
-    description: 'Nuclear magnetic resonance approaches for investigating molecular structure, dynamics, and species in electrochemical systems.',
-    methods: ['Molecular structure', 'Species identification', 'Reaction monitoring'],
-  },
-  {
-    slug: 'electron-microscopy-electrochemistry',
-    title: 'Electron microscopy for electrochemistry',
-    description: 'Nanoscale imaging and analysis of electrode structures, materials, and electrochemically induced changes.',
-    methods: ['TEM', 'SEM', 'In situ imaging'],
-  },
-];
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',

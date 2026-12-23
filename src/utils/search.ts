@@ -2,6 +2,7 @@ import projects from '../data/projects.json';
 import publications from '../data/publications.json';
 import news from '../data/news.json';
 import tutorials from '../data/tutorials.json';
+import advancedTopics from '../data/advanced-topics.json';
 import { withBase } from './content';
 
 export type SearchItem = {
@@ -46,6 +47,12 @@ export const searchItems: SearchItem[] = [
     title: item.title,
     description: item.description,
     category: 'Educational tutorial',
+    url: withBase(`tutorials/#${item.slug}`),
+  })),
+  ...advancedTopics.map((item) => ({
+    title: item.title,
+    description: `${item.description} ${item.methods.join(' · ')}`,
+    category: 'Planned advanced tutorial',
     url: withBase(`tutorials/#${item.slug}`),
   })),
 ];
