@@ -383,12 +383,16 @@ p { max-width: 70ch; }
 .article-figure figcaption { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
 .article-footer { padding-top: 2rem; border-top: 1px solid var(--border); }
 
+.tutorial-group + .tutorial-group { margin-top: clamp(4rem, 9vw, 7rem); padding-top: clamp(3rem, 6vw, 4rem); border-top: 1px solid var(--border); }
+.tutorial-group-heading { max-width: 48rem; margin-bottom: 2rem; }
+.tutorial-group-heading h2 { margin-bottom: 0.75rem; font-size: clamp(2rem, 4vw, 3rem); }
+.tutorial-group-heading > p:last-child { color: var(--text-muted); }
 .tutorial-list { display: grid; gap: clamp(3rem, 7vw, 5rem); }
 .tutorial-item { display: grid; gap: 1.75rem; padding-top: 2rem; border-top: 1px solid var(--border); }
 .tutorial-video { min-width: 0; }
 .tutorial-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); background: var(--surface-inverse); }
-.tutorial-copy h2 { margin-bottom: 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
-.tutorial-copy h3 { margin: 1.75rem 0 0.75rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 650; }
+.tutorial-copy h3 { margin-bottom: 1rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.tutorial-copy h4 { margin: 1.75rem 0 0.75rem; font-family: var(--font-sans); font-size: 1rem; font-weight: 650; }
 .tutorial-description { color: var(--text-muted); }
 .tutorial-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-top: 1.25rem; color: var(--text-muted); font-size: 0.9rem; }
 .tutorial-meta span { display: inline-flex; align-items: center; gap: 0.4rem; }

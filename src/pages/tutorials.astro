@@ -6,6 +6,22 @@ import tutorials from '../data/tutorials.json';
 import { withBase } from '../utils/content';
 
 const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, non-thermal plasma, and electrochemical CO₂ conversion by Haytham Hussein.';
+const tutorialGroups = [
+  {
+    id: 'plasma-series',
+    eyebrow: 'Video series',
+    title: 'Plasma series',
+    introduction: 'A two-part introduction to non-thermal plasma and its application to electrochemical CO₂ conversion, accompanied by a short series preview.',
+    slugs: ['plasma-series-preview', 'non-thermal-plasma-explained', 'plasma-electrochemical-co2-conversion'],
+  },
+  {
+    id: 'electrochemistry-fundamentals',
+    eyebrow: 'Core techniques',
+    title: 'Electrochemistry fundamentals',
+    introduction: 'Animated lessons covering electrodeposition, nanoparticle formation, and cyclic voltammetry.',
+    slugs: ['electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
+  },
+].map((group) => ({ ...group, items: tutorials.filter((tutorial) => group.slugs.includes(tutorial.slug)) }));
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -29,35 +45,44 @@ const structuredData = {
   <section class="section" id="tutorial-library" aria-labelledby="tutorial-library-title">
     <div class="container">
       <div class="section-heading reveal">
-        <div><p class="eyebrow">Tutorial library</p><h2 id="tutorial-library-title">Foundations for the laboratory and beyond.</h2></div>
-        <p>Start with the extended beginner’s guide or choose a focused topic. Video data loads only when you press play.</p>
+        <div><p class="eyebrow">Tutorial library</p><h2 id="tutorial-library-title">Browse by subject.</h2></div>
+        <p>Choose the plasma series or explore core electrochemical techniques. Video data loads only when you press play.</p>
       </div>
 
-      <div class="tutorial-list">
-        {tutorials.map((tutorial) => (
-          <article class="tutorial-item reveal" id={tutorial.slug}>
-            <div class="tutorial-video">
-              <video controls controlslist="nodownload" playsinline preload="none" poster={withBase(tutorial.poster)} width="1280" height="720" aria-label={`${tutorial.title} video`}>
-                <source src={withBase(tutorial.video)} type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-            </div>
-            <div class="tutorial-copy">
-              <p class="eyebrow">{tutorial.level} tutorial</p>
-              <h2>{tutorial.title}</h2>
-              <p class="tutorial-description">{tutorial.description}</p>
-              <div class="tutorial-meta">
-                <span><Clock size={17} aria-hidden="true" /> {tutorial.duration}</span>
-                <span>720p HD · MP4</span>
-              </div>
-              <h3>In this tutorial</h3>
-              <ul class="tutorial-topics">
-                {tutorial.topics.map((topic) => <li>{topic}</li>)}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
+      {tutorialGroups.map((group) => (
+        <section class="tutorial-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+          <div class="tutorial-group-heading reveal">
+            <p class="eyebrow">{group.eyebrow}</p>
+            <h2 id={`${group.id}-title`}>{group.title}</h2>
+            <p>{group.introduction}</p>
+          </div>
+          <div class="tutorial-list">
+            {group.items.map((tutorial) => (
+              <article class="tutorial-item reveal" id={tutorial.slug}>
+                <div class="tutorial-video">
+                  <video controls controlslist="nodownload" playsinline preload="none" poster={withBase(tutorial.poster)} width="1280" height="720" aria-label={`${tutorial.title} video`}>
+                    <source src={withBase(tutorial.video)} type="video/mp4" />
+                    Your browser does not support embedded video.
+                  </video>
+                </div>
+                <div class="tutorial-copy">
+                  <p class="eyebrow">{tutorial.level} tutorial</p>
+                  <h3>{tutorial.title}</h3>
+                  <p class="tutorial-description">{tutorial.description}</p>
+                  <div class="tutorial-meta">
+                    <span><Clock size={17} aria-hidden="true" /> {tutorial.duration}</span>
+                    <span>720p HD · MP4</span>
+                  </div>
+                  <h4>In this tutorial</h4>
+                  <ul class="tutorial-topics">
+                    {tutorial.topics.map((topic) => <li>{topic}</li>)}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <aside class="tutorial-rights reveal" aria-label="Copyright and reuse notice">
         <p><strong>Copyright © 2026 Haytham Hussein. All rights reserved.</strong> These videos are available for viewing on this website. Copying, downloading, modifying, redistributing, or otherwise reusing them is not permitted without <a class="text-link" href={withBase('contact/')}>prior written permission</a>.</p>
