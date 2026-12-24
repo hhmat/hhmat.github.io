@@ -12,6 +12,9 @@ export default defineConfig({
     viewport: { width: 1440, height: 1000 },
     headless: true,
     reducedMotion: 'reduce',
+    launchOptions: {
+      executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    },
     screenshot: 'only-on-failure',
   },
   webServer: {

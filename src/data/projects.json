@@ -6,6 +6,10 @@
     "year": "2024 – Present",
     "summary": "An independent AXA-funded programme developing conductive diamond electrochemical cells to recover valuable elements from batteries and electronic waste.",
     "image": "/images/project-critical-elements.webp",
+    "sponsor": {
+      "name": "AXA Research Fund",
+      "logo": "/images/axa-research-fund.png"
+    },
     "technologies": ["Conductive diamond", "Deep eutectic solvents", "Ionic liquids", "Bioelectrochemistry"],
     "featured": true,
     "sample": false,

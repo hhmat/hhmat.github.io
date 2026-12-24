@@ -118,6 +118,27 @@ test('hydrogen project links to both related publications', async ({ page }) => 
   await expect(links.nth(1)).toHaveAttribute('href', 'https://doi.org/10.1021/acscatal.7b02701');
 });
 
+test('AXA sponsor appears only on the recycling project', async ({ page }) => {
+  await open(page, '/projects/critical-element-recovery/');
+  const sponsor = page.locator('.project-sponsor');
+  await expect(sponsor).toHaveCount(1);
+  await expect(sponsor).toContainText('Sponsored by');
+  const logo = sponsor.getByRole('img', { name: 'AXA Research Fund' });
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 2362 && image.naturalHeight === 831)).toBe(true);
+  await page.screenshot({ path: '.verification/sponsor-desktop.png', fullPage: true });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page, '/projects/critical-element-recovery/');
+  await expect(logo).toBeVisible();
+  const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.viewport + 1);
+  await page.screenshot({ path: '.verification/sponsor-mobile.png', fullPage: true });
+
+  await open(page, '/projects/electrochemical-co2-plasmas/');
+  await expect(page.locator('.project-sponsor')).toHaveCount(0);
+});
+
 test('project and publication filters and citation copying work', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await open(page, '/projects/');

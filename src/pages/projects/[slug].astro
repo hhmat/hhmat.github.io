@@ -24,6 +24,7 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
     </header>
     <div class="container section-compact reveal"><img src={withBase(project.image)} alt="" width="1200" height="750" /></div>
     <div class="narrow article-body">
+      {project.sponsor && <aside class="project-sponsor reveal" aria-label="Project sponsor"><p>Sponsored by</p><img src={withBase(project.sponsor.logo)} alt={project.sponsor.name} width="2362" height="831" loading="lazy" /></aside>}
       <section class="flow reveal"><p class="eyebrow">Overview</p><h2>The question and its context.</h2><p>{project.overview}</p></section>
       <section class="flow reveal"><p class="eyebrow">Approach</p><h2>Methods, decisions, and collaboration.</h2><p>{project.approach}</p></section>
       <section class="flow reveal"><p class="eyebrow">Outcome</p><h2>Outputs and evidence of value.</h2><p>{project.outcome}</p></section>
