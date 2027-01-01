@@ -19,8 +19,8 @@ const tutorialGroups = [
     id: 'electrochemistry-fundamentals',
     eyebrow: 'Core techniques',
     title: 'Electrochemistry fundamentals',
-    introduction: 'Animated lessons covering basic electrochemical principles, electrodeposition, nanoparticle formation, and cyclic voltammetry.',
-    slugs: ['what-is-electrochemistry', 'electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
+    introduction: 'Animated lessons covering electrochemical principles, electrode potentials, reference electrodes, cell potential, the Nernst equation, electrodeposition, nanoparticle formation, and cyclic voltammetry.',
+    slugs: ['what-is-electrochemistry', 'anodes-and-cathodes', 'galvanic-vs-electrolytic', 'electrode-potential', 'reference-electrodes', 'electrochemical-experiments', 'electrochemical-potential', 'cell-potential', 'standard-potentials', 'nernst-equation', 'electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
   },
 ].map((group) => ({ ...group, items: tutorials.filter((tutorial) => group.slugs.includes(tutorial.slug)) }));
 const structuredData = {

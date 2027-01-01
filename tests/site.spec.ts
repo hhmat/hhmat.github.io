@@ -229,6 +229,45 @@ test('what is electrochemistry tutorial has protected lazy-loading media', async
   await page.screenshot({ path: '.verification/tutorials/what-is-electrochemistry-mobile.png', fullPage: true });
 });
 
+const newElectrochemistryLessons = [
+  { slug: 'anodes-and-cathodes', title: 'Anodes and Cathodes', duration: '07:49' },
+  { slug: 'galvanic-vs-electrolytic', title: 'Galvanic vs Electrolytic Cells', duration: '06:48' },
+  { slug: 'electrode-potential', title: 'Electrode Potential', duration: '05:27' },
+  { slug: 'reference-electrodes', title: 'Reference Electrodes', duration: '05:35' },
+  { slug: 'electrochemical-experiments', title: 'Electrochemical Experiments', duration: '05:25' },
+  { slug: 'electrochemical-potential', title: 'Electrochemical Potential', duration: '07:09' },
+  { slug: 'cell-potential', title: 'Cell Potential', duration: '05:55' },
+  { slug: 'standard-potentials', title: 'Standard Potentials', duration: '05:20' },
+  { slug: 'nernst-equation', title: 'The Nernst Equation', duration: '06:57' },
+] as const;
+
+test('new electrochemistry lessons have protected lazy-loading media', async ({ page, request }) => {
+  mkdirSync('.verification/tutorials', { recursive: true });
+  await open(page, '/tutorials/');
+  for (const lesson of newElectrochemistryLessons) {
+    const tutorial = page.locator(`#${lesson.slug}`);
+    await expect(tutorial).toBeVisible();
+    await expect(tutorial.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible();
+    await expect(tutorial).toContainText(lesson.duration);
+    await expect(tutorial).toContainText('1080p Full HD · MP4');
+    const video = tutorial.locator('video');
+    await expect(video).toHaveAttribute('preload', 'none');
+    await expect(video).toHaveAttribute('controlslist', 'nodownload');
+    await expect(video).toHaveAttribute('poster', `/images/tutorials/${lesson.slug}.webp`);
+    await expect(video.locator('source')).toHaveAttribute('src', `/videos/${lesson.slug}.mp4`);
+    expect((await request.head(`/videos/${lesson.slug}.mp4`)).status()).toBe(200);
+    expect((await request.head(`/images/tutorials/${lesson.slug}.webp`)).status()).toBe(200);
+    await tutorial.scrollIntoViewIfNeeded();
+  }
+  await page.screenshot({ path: '.verification/tutorials/electrochemistry-lessons-desktop.png', fullPage: true });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page, '/tutorials/');
+  const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.viewport + 1);
+  await page.screenshot({ path: '.verification/tutorials/electrochemistry-lessons-mobile.png', fullPage: true });
+});
+
 test('CV page, PDF, and website links are unavailable', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByRole('link', { name: /CV|Curriculum vitae/i })).toHaveCount(0);
