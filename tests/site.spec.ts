@@ -268,6 +268,50 @@ test('new electrochemistry lessons have protected lazy-loading media', async ({ 
   await page.screenshot({ path: '.verification/tutorials/electrochemistry-lessons-mobile.png', fullPage: true });
 });
 
+const doubleLayerLessons = [
+  { slug: 'electrode-surface', title: 'The Electrode Surface', duration: '06:14' },
+  { slug: 'electrical-double-layer', title: 'The Electrical Double Layer', duration: '06:41' },
+  { slug: 'helmholtz-model', title: 'The Helmholtz Model', duration: '07:47' },
+  { slug: 'gouy-chapman-model', title: 'The Gouy–Chapman Model', duration: '07:18' },
+  { slug: 'stern-model', title: 'The Stern Model', duration: '06:20' },
+  { slug: 'helmholtz-planes', title: 'Helmholtz Planes', duration: '05:07' },
+  { slug: 'specific-adsorption', title: 'Specific Adsorption', duration: '06:01' },
+  { slug: 'double-layer-capacitance', title: 'Double-Layer Capacitance', duration: '06:29' },
+  { slug: 'potential-across-double-layer', title: 'Potential Across the Double Layer', duration: '06:43' },
+  { slug: 'modern-double-layer-theory', title: 'Modern Double-Layer Theory', duration: '07:11' },
+] as const;
+
+test('double-layer lessons have protected lazy-loading media', async ({ page, request }) => {
+  mkdirSync('.verification/tutorials', { recursive: true });
+  await open(page, '/tutorials/');
+  for (const lesson of doubleLayerLessons) {
+    const tutorial = page.locator(`#${lesson.slug}`);
+    await expect(tutorial).toBeVisible();
+    await expect(tutorial.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible();
+    await expect(tutorial).toContainText(lesson.duration);
+    await expect(tutorial).toContainText('1080p Full HD · MP4');
+    const video = tutorial.locator('video');
+    await expect(video).toHaveAttribute('preload', 'none');
+    await expect(video).toHaveAttribute('controlslist', 'nodownload');
+    await expect(video).toHaveAttribute('poster', `/images/tutorials/${lesson.slug}.webp`);
+    await expect(video.locator('source')).toHaveAttribute('src', `/videos/${lesson.slug}.mp4`);
+    expect((await request.head(`/videos/${lesson.slug}.mp4`)).status()).toBe(200);
+    expect((await request.head(`/images/tutorials/${lesson.slug}.webp`)).status()).toBe(200);
+    await tutorial.scrollIntoViewIfNeeded();
+  }
+  const desktopDimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(desktopDimensions.scroll).toBeLessThanOrEqual(desktopDimensions.viewport + 1);
+  await page.locator('#electrode-surface').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '.verification/tutorials/double-layer-lessons-desktop.png', fullPage: false });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page, '/tutorials/');
+  const mobileDimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(mobileDimensions.scroll).toBeLessThanOrEqual(mobileDimensions.viewport + 1);
+  await page.locator('#electrode-surface').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '.verification/tutorials/double-layer-lessons-mobile.png', fullPage: false });
+});
+
 test('CV page, PDF, and website links are unavailable', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByRole('link', { name: /CV|Curriculum vitae/i })).toHaveCount(0);
