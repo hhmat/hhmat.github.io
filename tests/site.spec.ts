@@ -312,6 +312,59 @@ test('double-layer lessons have protected lazy-loading media', async ({ page, re
   await page.screenshot({ path: '.verification/tutorials/double-layer-lessons-mobile.png', fullPage: false });
 });
 
+const kineticsAndTransportLessons = [
+  { slug: 'electron-transfer', title: 'Electron Transfer', duration: '06:34' },
+  { slug: 'overpotential', title: 'Overpotential', duration: '06:38' },
+  { slug: 'butler-volmer-equation', title: 'The Butler–Volmer Equation', duration: '06:53' },
+  { slug: 'exchange-current-density', title: 'Exchange Current Density', duration: '07:09' },
+  { slug: 'charge-transfer-coefficients', title: 'Charge Transfer Coefficients', duration: '06:11' },
+  { slug: 'tafel-equations', title: 'Tafel Equations', duration: '06:11' },
+  { slug: 'reversible-irreversible-reactions', title: 'Reversible and Irreversible Reactions', duration: '05:58' },
+  { slug: 'marcus-theory', title: 'Marcus Theory', duration: '06:37' },
+  { slug: 'coupled-reactions', title: 'Coupled Reactions', duration: '06:22' },
+  { slug: 'kinetic-limitations', title: 'Kinetic Limitations', duration: '06:34' },
+  { slug: 'diffusion-migration-convection', title: 'Diffusion, Migration and Convection', duration: '06:20' },
+  { slug: 'ficks-first-law', title: 'Fick’s First Law', duration: '06:01' },
+  { slug: 'ficks-second-law', title: 'Fick’s Second Law', duration: '06:47' },
+  { slug: 'nernst-planck-equation', title: 'The Nernst–Planck Equation', duration: '06:12' },
+  { slug: 'diffusion-layers', title: 'Diffusion Layers', duration: '05:23' },
+  { slug: 'concentration-polarisation', title: 'Concentration Polarisation', duration: '05:39' },
+  { slug: 'limiting-current', title: 'Limiting Current', duration: '05:49' },
+  { slug: 'rotating-disk-electrodes', title: 'Rotating Disk Electrodes', duration: '05:26' },
+  { slug: 'rotating-ring-disk-electrodes', title: 'Rotating Ring-Disk Electrodes', duration: '05:53' },
+  { slug: 'coupled-transport-kinetics', title: 'Coupled Transport and Kinetics', duration: '05:53' },
+] as const;
+
+test('electrode kinetics and mass-transport lessons have protected lazy-loading media', async ({ page, request }) => {
+  mkdirSync('.verification/tutorials', { recursive: true });
+  await open(page, '/tutorials/');
+  for (const lesson of kineticsAndTransportLessons) {
+    const tutorial = page.locator(`#${lesson.slug}`);
+    await expect(tutorial).toBeVisible();
+    await expect(tutorial.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible();
+    await expect(tutorial).toContainText(lesson.duration);
+    await expect(tutorial).toContainText('1080p Full HD · MP4');
+    const video = tutorial.locator('video');
+    await expect(video).toHaveAttribute('preload', 'none');
+    await expect(video).toHaveAttribute('controlslist', 'nodownload');
+    await expect(video).toHaveAttribute('poster', `/images/tutorials/${lesson.slug}.webp`);
+    await expect(video.locator('source')).toHaveAttribute('src', `/videos/${lesson.slug}.mp4`);
+    expect((await request.head(`/videos/${lesson.slug}.mp4`)).status()).toBe(200);
+    expect((await request.head(`/images/tutorials/${lesson.slug}.webp`)).status()).toBe(200);
+  }
+  const desktopDimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(desktopDimensions.scroll).toBeLessThanOrEqual(desktopDimensions.viewport + 1);
+  await page.locator('#electron-transfer').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '.verification/tutorials/kinetics-transport-lessons-desktop.png', fullPage: false });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page, '/tutorials/');
+  const mobileDimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(mobileDimensions.scroll).toBeLessThanOrEqual(mobileDimensions.viewport + 1);
+  await page.locator('#electron-transfer').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '.verification/tutorials/kinetics-transport-lessons-mobile.png', fullPage: false });
+});
+
 test('CV page, PDF, and website links are unavailable', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByRole('link', { name: /CV|Curriculum vitae/i })).toHaveCount(0);
