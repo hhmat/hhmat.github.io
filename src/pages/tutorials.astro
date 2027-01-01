@@ -6,7 +6,7 @@ import tutorials from '../data/tutorials.json';
 import advancedTopics from '../data/advanced-topics.json';
 import { withBase } from '../utils/content';
 
-const description = 'Free animated educational tutorials on electrodeposition, cyclic voltammetry, non-thermal plasma, and electrochemical CO₂ conversion by Haytham Hussein.';
+const description = 'Free animated educational tutorials on electrochemistry, electrodeposition, cyclic voltammetry, non-thermal plasma, and electrochemical CO₂ conversion by Haytham Hussein.';
 const tutorialGroups = [
   {
     id: 'plasma-series',
@@ -19,8 +19,8 @@ const tutorialGroups = [
     id: 'electrochemistry-fundamentals',
     eyebrow: 'Core techniques',
     title: 'Electrochemistry fundamentals',
-    introduction: 'Animated lessons covering electrodeposition, nanoparticle formation, and cyclic voltammetry.',
-    slugs: ['electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
+    introduction: 'Animated lessons covering basic electrochemical principles, electrodeposition, nanoparticle formation, and cyclic voltammetry.',
+    slugs: ['what-is-electrochemistry', 'electrodeposition-beginners-extended', 'electrodeposition-atoms-nanoparticles', 'understanding-cyclic-voltammetry'],
   },
 ].map((group) => ({ ...group, items: tutorials.filter((tutorial) => group.slugs.includes(tutorial.slug)) }));
 const structuredData = {
@@ -78,7 +78,7 @@ const structuredData = {
                   <p class="tutorial-description">{tutorial.description}</p>
                   <div class="tutorial-meta">
                     <span><Clock size={17} aria-hidden="true" /> {tutorial.duration}</span>
-                    <span>720p HD · MP4</span>
+                    <span>{tutorial.quality || '720p HD'} · MP4</span>
                   </div>
                   <h4>In this tutorial</h4>
                   <ul class="tutorial-topics">

@@ -203,6 +203,32 @@ test('contact form hides email addresses and sends validated enquiries', async (
   await expect(page.locator('#form-status-text')).toContainText('could not be sent');
 });
 
+test('what is electrochemistry tutorial has protected lazy-loading media', async ({ page, request }) => {
+  mkdirSync('.verification/tutorials', { recursive: true });
+  await open(page, '/tutorials/');
+  const tutorial = page.locator('#what-is-electrochemistry');
+  await expect(tutorial).toBeVisible();
+  await expect(tutorial.getByRole('heading', { name: 'What Is Electrochemistry?' })).toBeVisible();
+  await expect(tutorial).toContainText('09:19');
+  await expect(tutorial).toContainText('1080p Full HD · MP4');
+  const video = tutorial.locator('video');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('controlslist', 'nodownload');
+  await expect(video).toHaveAttribute('poster', '/images/tutorials/what-is-electrochemistry.webp');
+  await expect(video.locator('source')).toHaveAttribute('src', '/videos/what-is-electrochemistry.mp4');
+  expect((await request.head('/videos/what-is-electrochemistry.mp4')).status()).toBe(200);
+  expect((await request.head('/images/tutorials/what-is-electrochemistry.webp')).status()).toBe(200);
+  await tutorial.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '.verification/tutorials/what-is-electrochemistry-desktop.png', fullPage: true });
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await open(page, '/tutorials/');
+  await expect(tutorial).toBeVisible();
+  const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.viewport + 1);
+  await page.screenshot({ path: '.verification/tutorials/what-is-electrochemistry-mobile.png', fullPage: true });
+});
+
 test('CV page, PDF, and website links are unavailable', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByRole('link', { name: /CV|Curriculum vitae/i })).toHaveCount(0);

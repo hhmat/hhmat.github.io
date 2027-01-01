@@ -33,6 +33,19 @@
     "poster": "/images/tutorials/plasma-electrochemical-co2-conversion.webp"
   },
   {
+    "slug": "what-is-electrochemistry",
+    "title": "What Is Electrochemistry?",
+    "description": "An animated introduction to electron-transfer reactions, oxidation and reduction, and the operation of a zinc–copper galvanic cell.",
+    "duration": "09:19",
+    "durationISO": "PT9M19S",
+    "level": "Beginner",
+    "topics": ["Oxidation and reduction", "Ion and electron movement in galvanic cells", "Salt bridges, electrode potentials, and cell voltage"],
+    "video": "/videos/what-is-electrochemistry.mp4",
+    "poster": "/images/tutorials/what-is-electrochemistry.webp",
+    "fileSize": "48 MB",
+    "quality": "1080p Full HD"
+  },
+  {
     "slug": "electrodeposition-beginners-extended",
     "title": "Electrodeposition for Beginners — Extended Tutorial",
     "description": "A guided introduction to electrodeposition through a copper electroplating example, covering the cell, power supply, electrodes, electrolyte, and movement of ions.",
